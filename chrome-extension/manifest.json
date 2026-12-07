@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Reachout — save a founder page",
+  "version": "1.0.0",
+  "description": "Save a page reference to your private Reachout workspace.",
+  "permissions": ["activeTab", "storage"],
+  "action": {
+    "default_title": "Save to Reachout",
+    "default_popup": "popup.html"
+  }
+}

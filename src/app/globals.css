@@ -61,6 +61,14 @@ a { color: inherit; }
 .icon-button { height: 38px; width: 38px; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--ink); }
 
 .workspace { width: min(1190px, 100%); margin: 0 auto; padding: 50px 28px 80px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); }
+.capture-layout { width: min(660px, 100%); margin: 0 auto; padding: 44px 24px 80px; }
+.capture-panel { margin-top: 28px; }
+.capture-title { margin: 10px 0 8px; font: 500 clamp(31px, 5vw, 42px)/1.08 Georgia, "Times New Roman", serif; letter-spacing: -.04em; }
+.capture-panel > .muted { margin: 0 0 18px; font-size: 13px; }
+.capture-warning { margin-top: 18px; }
+.capture-result { padding: 20px 0 8px; }
+.capture-result p { color: var(--muted); font-size: 13px; }
+.capture-result .button { margin-top: 8px; }
 .sidebar { align-self: start; position: sticky; top: 28px; }
 .eyebrow { color: var(--muted); font-size: 11px; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
 .sidebar-title { margin: 8px 0 24px; font: 600 25px/1.12 Georgia, "Times New Roman", serif; letter-spacing: -.03em; }
@@ -165,6 +173,7 @@ a { color: inherit; }
   .topbar { height: 64px; padding: 0 16px; }
   .privacy-pill { display: none; }
   .workspace { padding: 24px 15px 48px; }
+  .capture-layout { padding: 28px 15px 48px; }
   .field-grid, .profile-facts { grid-template-columns: 1fr; }
   .panel { padding: 18px; }
   .rank-card { padding: 16px; }

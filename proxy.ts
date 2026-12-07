@@ -11,6 +11,12 @@ async function signature(secret: string, timestamp: string): Promise<string> {
   return btoa(String.fromCharCode(...new Uint8Array(signatureBytes))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
 
+function loginRedirect(request: NextRequest): NextResponse {
+  const loginUrl = new URL("/login", request.url);
+  loginUrl.searchParams.set("next", `${request.nextUrl.pathname}${request.nextUrl.search}`);
+  return NextResponse.redirect(loginUrl);
+}
+
 export async function proxy(request: NextRequest): Promise<NextResponse> {
   if (process.env.NODE_ENV !== "production") return NextResponse.next();
   const isApiLogin = request.nextUrl.pathname === "/api/login";
@@ -30,13 +36,13 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
   if (!timestamp || !supplied || !Number.isFinite(seconds) || Date.now() / 1000 - seconds > SESSION_AGE) {
     return request.nextUrl.pathname.startsWith("/api/")
       ? NextResponse.json({ error: "Sign in to continue." }, { status: 401 })
-      : NextResponse.redirect(new URL("/login", request.url));
+      : loginRedirect(request);
   }
   const expected = await signature(process.env.APP_PASSWORD, timestamp);
   if (supplied !== expected) {
     return request.nextUrl.pathname.startsWith("/api/")
       ? NextResponse.json({ error: "Sign in to continue." }, { status: 401 })
-      : NextResponse.redirect(new URL("/login", request.url));
+      : loginRedirect(request);
   }
   return NextResponse.next();
 }

@@ -23,7 +23,11 @@ export default function LoginPage() {
       });
       const result = await response.json() as { error?: string };
       if (!response.ok) throw new Error(result.error ?? "Could not sign in.");
-      router.push("/");
+      const next = new URLSearchParams(window.location.search).get("next");
+      const returnPath = next?.startsWith("/") && !next.startsWith("//") && !next.includes("\\") && !next.startsWith("/login")
+        ? next
+        : "/";
+      router.push(returnPath);
     } catch (reason) {
       setError((reason as Error).message);
     } finally {

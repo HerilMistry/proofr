@@ -88,6 +88,16 @@ For CI/local SQLite builds use `npm run build`; Vercel uses
 desired. Do not expose this single-user deployment publicly without reviewing
 the password, database access, SMTP sender policy, and platform access logs.
 
+### Chrome extension
+
+After deploying the workspace to Vercel, load the unpacked extension from
+[`chrome-extension/`](./chrome-extension/README.md) using
+`chrome://extensions` with Developer mode enabled. Enter your deployed app URL
+in the popup. The extension passes only the active tab's title and URL into a
+signed-in Reachout review page; you manually confirm company/founder details
+before saving. Captured records remain explicitly unverified. No extension
+secret, API credential, or founder outreach is sent.
+
 ## Data ingestion
 
 `data/startups-curated.json` is intentionally empty until facts can be

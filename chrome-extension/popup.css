@@ -1,0 +1,74 @@
+:root {
+  color-scheme: light;
+  font: 13px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #17241f;
+  background: #f5f6ef;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  width: 360px;
+  margin: 0;
+  padding: 18px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 17px;
+}
+
+header strong { font-size: 15px; }
+header p { margin: 2px 0 0; color: #64716c; font-size: 11px; }
+
+.mark {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 11px 11px 11px 3px;
+  background: #c5ef7b;
+  font: 800 21px Georgia, serif;
+}
+
+form { display: grid; gap: 10px; }
+
+label {
+  display: grid;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+input {
+  width: 100%;
+  min-height: 36px;
+  border: 1px solid #dce2d7;
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: #fff;
+  color: #17241f;
+  font: inherit;
+}
+
+input:focus { border-color: #315c50; outline: 2px solid #315c5033; }
+.optional { color: #64716c; font-weight: 400; }
+.notice { margin: 0; color: #64716c; font-size: 11px; }
+#status { margin: 0; color: #8c4a23; font-size: 11px; }
+
+button {
+  min-height: 40px;
+  border: 0;
+  border-radius: 8px;
+  padding: 9px 12px;
+  background: #315c50;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover { background: #24463d; }
+button:disabled { cursor: wait; opacity: .65; }

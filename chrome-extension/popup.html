@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Save to Reachout</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <span class="mark" aria-hidden="true">r</span>
+        <div>
+          <strong>Save to Reachout</strong>
+          <p>Keep a source for a thoughtful introduction.</p>
+        </div>
+      </header>
+      <form id="capture-form">
+        <label>
+          Reachout app URL
+          <input id="app-url" type="url" placeholder="https://your-app.vercel.app" required>
+        </label>
+        <label>
+          Company
+          <input id="company-name" type="text" maxlength="160" placeholder="Company name" required>
+        </label>
+        <label>
+          Founder
+          <input id="founder-name" type="text" maxlength="120" placeholder="Founder name" required>
+        </label>
+        <label>
+          Founder role <span class="optional">(optional)</span>
+          <input id="founder-title" type="text" maxlength="120" placeholder="e.g. Co-founder">
+        </label>
+        <label>
+          Page title
+          <input id="page-title" type="text" maxlength="300" required>
+        </label>
+        <label>
+          Source URL
+          <input id="source-url" type="url" required>
+        </label>
+        <p class="notice">Only the tab title and URL are read. Check the details in Reachout before saving; the record will be marked unverified.</p>
+        <p id="status" role="alert" aria-live="polite"></p>
+        <button type="submit">Review in Reachout <span aria-hidden="true">→</span></button>
+      </form>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
