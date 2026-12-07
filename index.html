@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reachout: cold emails to Indian startup founders</title>
+<style>
+:root{--bg:#f2f5f6;--fg:#13202a;--mut:#5d6b76;--card:#fff;--line:#d9e1e5;--acc:#0e7585;--acc2:#e8f3f5;--warn:#b45309;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1519;--fg:#e6eef1;--mut:#93a4ad;--card:#142027;--line:#25353e;--acc:#4cc0d1;--acc2:#12303a;--warn:#f0a94a}}
+:root[data-theme="dark"]{--bg:#0d1519;--fg:#e6eef1;--mut:#93a4ad;--card:#142027;--line:#25353e;--acc:#4cc0d1;--acc2:#12303a;--warn:#f0a94a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:"Iowan Old Style",Georgia,serif;font-weight:600;margin:0 0 .4em}
+h1{font-size:1.5rem}h2{font-size:1.25rem}h3{font-size:1.05rem}
+header{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line)}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{border:1px solid var(--line);background:var(--card);color:var(--fg);padding:6px 12px;border-radius:999px;cursor:pointer;font:inherit}
+nav button[aria-current=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+main{max-width:860px;margin:0 auto;padding:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:0 0 12px}
+label{display:block;font-weight:600;margin:10px 0 4px}
+input,textarea,select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit}
+textarea{min-height:130px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media(max-width:600px){.row{grid-template-columns:1fr}}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer;font:inherit;font-weight:600;margin:10px 8px 0 0}
+.btn.g{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+.mut{color:var(--mut)}.warn{color:var(--warn)}
+.chip{display:inline-block;background:var(--acc2);color:var(--acc);border-radius:999px;padding:1px 9px;margin:2px 4px 2px 0;font-size:13px}
+.score{float:right;font:600 1.3rem Georgia,serif;color:var(--acc)}
+ul{margin:6px 0;padding-left:20px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+</style></head><body>
+<header><h1>Reachout</h1><nav id="nav"></nav></header>
+<main id="app"></main>
+<script>
+const DB=[
+{n:"Razorpay",city:"Bengaluru",sector:"fintech",tags:["payments","apis","backend"],dom:"razorpay.com",f:[{n:"Harshil Mathur",r:"Co-founder and CEO",edu:"IIT Roorkee"},{n:"Shashank Kumar",r:"Co-founder and CTO",edu:"IIT Roorkee"}]},
+{n:"Postman",city:"Bengaluru",sector:"developer tools",tags:["apis","backend","devops"],dom:"postman.com",f:[{n:"Abhinav Asthana",r:"Co-founder and CEO",edu:"BITS Pilani"},{n:"Ankit Sobti",r:"Co-founder and CTO",edu:""}]},
+{n:"Ather Energy",city:"Bengaluru",sector:"electric vehicles",tags:["embedded","iot","machine learning"],dom:"atherenergy.com",f:[{n:"Tarun Mehta",r:"Co-founder and CEO",edu:"IIT Madras"},{n:"Swapnil Jain",r:"Co-founder and CTO",edu:"IIT Madras"}]},
+{n:"Meesho",city:"Bengaluru",sector:"e-commerce",tags:["machine learning","recommendations","backend"],dom:"meesho.com",f:[{n:"Vidit Aatrey",r:"Co-founder and CEO",edu:"IIT Delhi"},{n:"Sanjeev Barnwal",r:"Co-founder and CTO",edu:"IIT Delhi"}]},
+{n:"Groww",city:"Bengaluru",sector:"fintech",tags:["investing","backend","data"],dom:"groww.in",f:[{n:"Lalit Keshre",r:"Co-founder and CEO",edu:"IIT Bombay"}]},
+{n:"Qure.ai",city:"Mumbai",sector:"healthcare",tags:["medical imaging","deep learning","healthcare ai"],dom:"qure.ai",f:[{n:"Prashant Warier",r:"Co-founder and CEO",edu:""},{n:"Pooja Rao",r:"Co-founder",edu:""}]},
+{n:"Sarvam AI",city:"Bengaluru",sector:"ai",tags:["llm","nlp","machine learning"],dom:"sarvam.ai",f:[{n:"Vivek Raghavan",r:"Co-founder",edu:""},{n:"Pratyush Kumar",r:"Co-founder",edu:""}]},
+{n:"Zerodha",city:"Bengaluru",sector:"fintech",tags:["trading","open source","backend"],dom:"zerodha.com",f:[{n:"Nithin Kamath",r:"Founder and CEO",edu:""}]}
+];
+const TAX=["python","c++","java","javascript","typescript","react","node","nestjs","postgresql","kubernetes","docker","kafka","pytorch","machine learning","deep learning","llm","langgraph","fastapi","distributed systems","healthcare","nlp","apis","backend","embedded","devops","data"];
+const CITIES=["Bengaluru","Mumbai","Delhi","Hyderabad","Pune","Chennai","Jodhpur"];
+const e=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $=s=>document.querySelector(s);
+const S={v:"bg",p:{name:"",email:"",college:"",city:"",companies:[],skills:[],interests:[]},sel:null,d:{},t:[]};
+try{S.t=JSON.parse(localStorage.getItem("rt")||"[]")}catch(x){}
+const save=()=>{try{localStorage.setItem("rt",JSON.stringify(S.t))}catch(x){}};
+const list=s=>s.split(",").map(x=>x.trim()).filter(Boolean);
+function readP(){const p=S.p,g=i=>($("#"+i)||{}).value;if(!$("#name"))return;p.name=g("name");p.email=g("email");p.college=g("college");p.city=g("city");p.companies=list(g("companies"));p.skills=list(g("skills")).map(x=>x.toLowerCase());p.interests=list(g("interests")).map(x=>x.toLowerCase())}
+function extract(){const t=$("#cv").value,l=t.toLowerCase(),p=S.p;readP();
+ const sk=TAX.filter(k=>l.includes(k));p.skills=[...new Set([...p.skills,...sk])];
+ const c=t.match(/\b(IIIT|IIT|NIT|BITS)\s+[A-Z][a-z]+/);if(c&&!p.college)p.college=c[0];
+ const ct=CITIES.find(x=>t.includes(x));if(ct&&!p.city)p.city=ct;
+ const em=t.match(/[\w.+-]+@[\w-]+\.[\w.]+/);if(em&&!p.email)p.email=em[0];render()}
+function sample(){S.p={name:"Heril Mistry",email:"",college:"IIT Jodhpur",city:"Jodhpur",companies:["My Sehat Sakhi","Mount Sinai research collaboration"],skills:["python","kubernetes","kafka","machine learning","fastapi","distributed systems","backend"],interests:["healthcare","machine learning","devops"]};render()}
+const hit=(a,b)=>a.length>2&&b.length>2&&(a.includes(b)||b.includes(a));
+function rank(){const p=S.p,out=[];
+ DB.forEach(c=>{c.f.forEach(f=>{let s=0;const r=[];
+  const ce=p.college.toLowerCase(),fe=f.edu.toLowerCase();
+  if(fe&&ce&&fe===ce){s+=35;r.push({t:"college",x:"You both studied at "+f.edu+"."})}
+  else if(fe.startsWith("iit")&&ce.startsWith("iit")){s+=15;r.push({t:"iit",x:"Both IIT alumni network: you at "+p.college+", "+f.n.split(" ")[0]+" at "+f.edu+"."})}
+  if(p.city&&p.city.toLowerCase()===c.city.toLowerCase()){s+=15;r.push({t:"city",x:"You are both based in "+c.city+"."})}
+  let im=0,sm=0;[c.sector,...c.tags].forEach(t=>{const ui=p.interests.find(u=>hit(u,t)),us=p.skills.find(u=>hit(u,t));
+   if(ui&&im<2){im++;s+=20;r.push({t:"interest",x:"Your interest in "+ui+" fits "+c.n+"’s work on "+t+".",term:ui})}
+   else if(us&&sm<3){sm++;s+=10;r.push({t:"skill",x:"Your "+us+" skill matches "+c.n+"’s "+t+" work.",term:us})}});
+  out.push({c,f,s,r})})});
+ return out.sort((a,b)=>b.s-a.s)}
+function cands(f,dom){const [a,...b]=f.n.toLowerCase().split(" "),l=b.pop()||"";return [a+"."+l,a,a[0]+l,a+"."+l[0]].map(x=>x+"@"+dom)}
+function draft(o){const p=S.p,f=o.f,c=o.c,first=f.n.split(" ")[0],sn=[];
+ sn.push({t:"Hi "+first+",",src:"Founder name from database"});
+ sn.push({t:"I’m "+p.name+", a student at "+(p.college||"my college")+(p.companies.length?" with experience at "+p.companies.join(" and "):"")+".",src:"Your profile"});
+ o.r.filter(x=>x.t==="interest"||x.t==="skill").slice(0,2).forEach(x=>sn.push({t:x.t==="interest"?"I’m interested in "+x.term+", and "+c.n+"’s work in "+c.sector+" caught my eye.":"I have hands-on experience with "+x.term+", which is relevant to what "+c.n+" builds.",src:x.x}));
+ const k=o.r.find(x=>x.t==="college"||x.t==="iit"||x.t==="city");if(k)sn.push({t:k.t==="city"?"Since we’re both in "+c.city+", I’d value a short chat.":"As a fellow IIT student, I’d value learning from your path.",src:k.x});
+ sn.push({t:"Would you be open to a 15-minute call, or to pointing me to the right person on your team?",src:"Standard ask"});
+ sn.push({t:"Thanks,\n"+p.name,src:"Your profile"});
+ return {subj:"Student at "+(p.college||"college")+" interested in "+c.n,sn}}
+function go(v){readP();S.v=v;render()}
+function pick(i,v){S.sel=S.ranked[i];S.d={};S.v=v;render()}
+function tlog(){const o=S.sel,b=$("#body").value;S.t.push({who:o.f.n,co:o.c.n,date:new Date().toISOString().slice(0,10),st:"sent (test)",note:""});save();S.v="tr";render()}
+function render(){
+ const V=[["bg","1 Background"],["pp","2 People"],["pf","3 Profile"],["em","4 Email"],["tr","5 Tracker"]];
+ $("#nav").innerHTML=V.map(x=>'<button onclick="go(\''+x[0]+'\')" aria-current="'+(S.v===x[0])+'">'+x[1]+'</button>').join("");
+ const p=S.p;let h="";
+ if(S.v==="bg"){h='<div class="card"><h2>Add your background</h2><p class="mut">Paste your CV text or upload a .txt file. Skills, college and city are extracted for you to edit.</p><textarea id="cv" placeholder="Paste CV text here"></textarea><input type="file" id="fl" accept=".txt" style="margin-top:8px"><button class="btn" onclick="extract()">Extract facts</button><button class="btn g" onclick="sample()">Load sample profile</button></div><div class="card"><h3>Facts used in emails</h3><div class="row"><div><label for="name">Name</label><input id="name" value="'+e(p.name)+'"></div><div><label for="email">Your email (for test sends)</label><input id="email" value="'+e(p.email)+'"></div><div><label for="college">College</label><input id="college" value="'+e(p.college)+'"></div><div><label for="city">City</label><input id="city" value="'+e(p.city)+'"></div></div><label for="companies">Past companies or labs (comma separated)</label><input id="companies" value="'+e(p.companies.join(", "))+'"><label for="skills">Skills</label><input id="skills" value="'+e(p.skills.join(", "))+'"><label for="interests">Interests (sectors you care about)</label><input id="interests" value="'+e(p.interests.join(", "))+'"><button class="btn" onclick="go(\'pp\')">Find people</button></div>'}
+ if(S.v==="pp"){S.ranked=rank();h='<h2>People worth emailing</h2><p class="mut">Ranked by what you share. Scores come from rules you can read, not a black box.</p>'+S.ranked.map((o,i)=>'<div class="card"><span class="score">'+o.s+'</span><h3>'+e(o.f.n)+'</h3><div class="mut">'+e(o.f.r)+", "+e(o.c.n)+" · "+e(o.c.city)+'</div><ul>'+(o.r.length?o.r.map(x=>"<li>"+e(x.x)+"</li>").join(""):'<li class="mut">No shared facts yet. Add more skills or interests.</li>')+'</ul><button class="btn g" onclick="pick('+i+',\'pf\')">View profile</button><button class="btn" onclick="pick('+i+',\'em\')">Draft email</button></div>').join("")}
+ if(S.v==="pf"||S.v==="em"){if(!S.sel){h='<div class="card">Pick a person from the People step first.</div>'}else{const o=S.sel,c=o.c,f=o.f;
+  if(S.v==="pf"){h='<div class="card"><h2>'+e(f.n)+'</h2><div class="mut">'+e(f.r)+", "+e(c.n)+'</div><p>Education: '+(f.edu?e(f.edu):'<span class="mut">not in database yet</span>')+'</p><p>Company: '+e(c.sector)+" in "+e(c.city)+'<br>'+c.tags.map(t=>'<span class="chip">'+e(t)+'</span>').join("")+'</p><p class="mut">Source: seed sample compiled from memory. Replace with a source URL for each fact before real use.</p></div><div class="card"><h3>Email candidates</h3><ul>'+cands(f,c.dom).map(x=>"<li>"+e(x)+' <span class="warn">pattern guess, unverified</span></li>').join("")+'</ul><p class="mut">Next step: check MX records, then SMTP probe or a verifier, and label each address public, verified or guessed. No emails are sent to founders.</p><button class="btn" onclick="go(\'em\')">Draft email</button></div>'}
+  else{if(!S.d.sn)S.d=draft(o);const d=S.d;h='<div class="card"><h2>Email to '+e(f.n)+'</h2><label for="subj">Subject</label><input id="subj" value="'+e(d.subj)+'"><label for="body">Body (edit freely)</label><textarea id="body" style="min-height:240px">'+e(d.sn.map(x=>x.t).join("\n\n"))+'</textarea><button class="btn" onclick="tsend()">Test send to myself</button><button class="btn g" onclick="cp()">Copy</button><button class="btn g" onclick="tlog()">Log as sent (test)</button></div><div class="card"><h3>Where each sentence comes from</h3><ul>'+d.sn.slice(1,-1).map(x=>"<li>"+e(x.t)+'<br><span class="mut">Source: '+e(x.src)+"</span></li>").join("")+'</ul><p class="mut">Every claim comes from your profile or the database. Add your own sentences only if they are true.</p></div>'}}}
+ if(S.v==="tr"){h='<div class="card"><h2>Outreach tracker</h2>'+(S.t.length?'<div class="tw"><table><tr><th>Person</th><th>Company</th><th>Date</th><th>Status</th><th>Note</th></tr>'+S.t.map((r,i)=>"<tr><td>"+e(r.who)+"</td><td>"+e(r.co)+"</td><td>"+e(r.date)+'</td><td><select onchange="st('+i+',this.value)">'+["drafted","sent (test)","replied","follow up","closed"].map(s=>"<option"+(s===r.st?" selected":"")+">"+s+"</option>").join("")+'</select></td><td><input value="'+e(r.note)+'" onchange="nt('+i+',this.value)"></td></tr>').join("")+"</table></div>":'<p class="mut">Nothing logged yet. Draft an email, then log it here.</p>')+'</div>'}
+ $("#app").innerHTML=h;
+ const fl=$("#fl");if(fl)fl.onchange=()=>{const r=new FileReader();r.onload=()=>{$("#cv").value=r.result};if(fl.files[0])r.readAsText(fl.files[0])}}
+function st(i,v){S.t[i].st=v;save()}function nt(i,v){S.t[i].note=v;save()}
+function tsend(){const a=document.createElement("a");a.href="mailto:"+encodeURIComponent(S.p.email||"")+"?subject="+encodeURIComponent($("#subj").value)+"&body="+encodeURIComponent($("#body").value);a.click()}
+function cp(){try{navigator.clipboard.writeText($("#body").value)}catch(x){}}
+render();
+</script></body></html>

@@ -1,0 +1,54 @@
+{
+  "name": "reachout-india",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "predev": "node scripts/ensure-env.mjs && prisma generate && prisma db push && prisma db seed",
+    "dev": "next dev",
+    "build": "prisma generate && next build",
+    "build:postgres": "prisma generate --schema prisma/schema.postgres.prisma && next build",
+    "start": "next start",
+    "lint": "eslint src proxy.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "db:push": "prisma generate && prisma db push",
+    "db:seed": "prisma db seed",
+    "db:ingest": "tsx scripts/ingest-startups.ts",
+    "email:sample": "tsx scripts/find-emails.ts data/email-finding-sample.json"
+  },
+  "dependencies": {
+    "@prisma/adapter-better-sqlite3": "^7.10.1",
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "mammoth": "^1.11.0",
+    "next": "^16.5.0",
+    "nodemailer": "^10.6.3",
+    "pdf-parse": "^1.1.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.1",
+    "@types/nodemailer": "^6.4.17",
+    "@types/pdf-parse": "^1.1.5",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "autoprefixer": "^10.4.22",
+    "dotenv": "^18.0.10",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.0",
+    "postcss": "^8.5.23",
+    "prisma": "^7.10.1",
+    "tailwindcss": "^3.4.19",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "effect": "3.22.1"
+  }
+}

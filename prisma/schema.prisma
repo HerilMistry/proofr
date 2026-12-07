@@ -1,0 +1,115 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Startup {
+  id          String    @id @default(cuid())
+  name        String    @unique
+  city        String?
+  sector      String?
+  domain      String?
+  description String?
+  verified    Boolean   @default(false)
+  sourceUrl   String?
+  founders    Founder[]
+  facts       Fact[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Founder {
+  id               String           @id @default(cuid())
+  name             String
+  title            String?
+  education        String?
+  bio              String?
+  startupId        String
+  startup          Startup          @relation(fields: [startupId], references: [id], onDelete: Cascade)
+  facts            Fact[]
+  emailCandidates  EmailCandidate[]
+  outreaches       Outreach[]
+  verified         Boolean          @default(false)
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+
+  @@unique([name, startupId])
+  @@index([startupId])
+}
+
+model Fact {
+  id          String   @id @default(cuid())
+  subject     String
+  predicate   String
+  value       String
+  sourceUrl   String?
+  retrievedAt DateTime?
+  verified    Boolean  @default(false)
+  startupId   String?
+  startup     Startup? @relation(fields: [startupId], references: [id], onDelete: Cascade)
+  founderId   String?
+  founder     Founder? @relation(fields: [founderId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+
+  @@index([startupId])
+  @@index([founderId])
+}
+
+model EmailCandidate {
+  id        String    @id @default(cuid())
+  address   String
+  pattern   String
+  status    String    @default("pattern-guess")
+  method    String
+  checkedAt DateTime?
+  founderId String
+  founder   Founder   @relation(fields: [founderId], references: [id], onDelete: Cascade)
+  createdAt DateTime  @default(now())
+
+  @@unique([founderId, address])
+  @@index([status])
+}
+
+model User {
+  id        String    @id @default(cuid())
+  email     String?   @unique
+  name      String?
+  profile   Profile?
+  outreaches Outreach[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Profile {
+  id         String   @id @default(cuid())
+  userId     String   @unique
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  education  String   @default("[]")
+  companies  String   @default("[]")
+  skills     String   @default("[]")
+  interests  String   @default("[]")
+  city       String?
+  updatedAt  DateTime @updatedAt
+}
+
+model Outreach {
+  id           String   @id @default(cuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  founderId    String
+  founder      Founder  @relation(fields: [founderId], references: [id], onDelete: Cascade)
+  status       String   @default("drafted")
+  subject      String
+  body         String
+  notes        String   @default("")
+  sentAt       DateTime?
+  followUpAt   DateTime?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([userId, status])
+  @@index([founderId])
+}
